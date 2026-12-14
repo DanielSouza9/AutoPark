@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPark | Gestão de estacionamento</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-icon">A</span>
+      <span>Auto<span class="brand-light">Park</span><small>GESTÃO DE ESTACIONAMENTO</small></span>
+    </a>
+    <span class="api-status"><i id="status-dot"></i><span id="status-text">Conectando à API...</span></span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">PAINEL DE CONTROLE</p>
+        <h1>Seu estacionamento,<br><span>sob controle.</span></h1>
+        <p class="intro-copy">Gerencie entradas, saídas e acompanhe a ocupação em tempo real.</p>
+      </div>
+      <div class="intro-mark" aria-hidden="true">P</div>
+    </section>
+
+    <section class="stats" aria-label="Resumo do estacionamento">
+      <article class="stat-card">
+        <span class="stat-label">Capacidade total</span>
+        <strong id="capacity">--</strong>
+        <span class="stat-foot">vagas disponíveis no local</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Vagas disponíveis</span>
+        <strong id="available" class="green">--</strong>
+        <span class="stat-foot">prontas para receber veículos</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Veículos estacionados</span>
+        <strong id="occupied" class="blue">--</strong>
+        <span class="stat-foot">ocupação atual</span>
+      </article>
+      <article class="stat-card progress-card">
+        <div class="progress-heading"><span class="stat-label">Ocupação</span><strong id="occupancy">--%</strong></div>
+        <div class="progress-track"><div id="occupancy-bar" class="progress-fill"></div></div>
+        <span class="stat-foot">percentual de vagas ocupadas</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NOVA MOVIMENTAÇÃO</p><h2>Registrar entrada</h2></div>
+          <span class="heading-icon">＋</span>
+        </div>
+        <form id="entry-form">
+          <label for="tipo">Tipo de veículo</label>
+          <select id="tipo" name="tipo" required>
+            <option value="carro">Carro</option>
+            <option value="motocicleta">Motocicleta</option>
+          </select>
+
+          <label for="placa">Placa</label>
+          <input id="placa" name="placa" placeholder="ABC1D23" maxlength="7" required autocomplete="off">
+
+          <div class="field-row">
+            <div><label for="marca">Marca</label><input id="marca" name="marca" placeholder="Ex.: Toyota" maxlength="50" required></div>
+            <div><label for="modelo">Modelo</label><input id="modelo" name="modelo" placeholder="Ex.: Corolla" maxlength="50" required></div>
+          </div>
+          <button class="button primary" type="submit" id="entry-button">Registrar entrada <span>→</span></button>
+          <p id="form-message" class="message" role="status"></p>
+        </form>
+      </article>
+
+      <article class="panel vehicles-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Veículos no local</h2></div>
+          <button class="icon-button" id="refresh-button" title="Atualizar dados" aria-label="Atualizar dados">↻</button>
+        </div>
+        <div id="vehicles-list" class="vehicles-list">
+          <div class="empty-state">Carregando veículos...</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">REGISTROS</p><h2>Histórico de tickets</h2></div>
+        <span class="history-caption">Entradas e saídas registradas</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>VEÍCULO</th><th>PLACA</th><th>ENTRADA</th><th>SAÍDA</th><th>VALOR</th><th>STATUS</th></tr></thead>
+          <tbody id="history-body"><tr><td colspan="6" class="empty-state">Carregando histórico...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="disclaimer">AutoPark · Projeto acadêmico de gerenciamento de estacionamento</p>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
